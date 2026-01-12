@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fenerbahçe Qonaq Otağı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .login-screen h1 {
+            color: #001f3f;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-screen h2 {
+            color: #ffd700;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .login-screen input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #001f3f;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .login-screen button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #001f3f;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: #ffd700;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,31,63,0.4);
+        }
+
+        /* Main Chat Interface */
+        .chat-container {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            height: 90vh;
+            max-height: 800px;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #001f3f;
+        }
+
+        .chat-header h1 {
+            color: #001f3f;
+            font-size: 24px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            background: #001f3f;
+            color: #ffd700;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            display: flex;
+            height: calc(100% - 80px);
+        }
+
+        /* Rooms Sidebar */
+        .rooms-sidebar {
+            width: 280px;
+            background: #f8f9fa;
+            border-right: 2px solid #001f3f;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rooms-header {
+            background: #001f3f;
+            color: #ffd700;
+            padding: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .rooms-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .room-item {
+            background: white;
+            padding: 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-item:hover {
+            border-color: #ffd700;
+            transform: translateX(5px);
+        }
+
+        .room-item.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-color: #001f3f;
+            font-weight: bold;
+        }
+
+        .btn-delete-room {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .create-room-section {
+            padding: 15px;
+            background: white;
+            border-top: 2px solid #001f3f;
+        }
+
+        .create-room-section input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #001f3f;
+            border-radius: 5px;
+        }
+
+        .btn-create-room {
+            width: 100%;
+            padding: 10px;
+            background: #001f3f;
+            color: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages-header {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: #ffd700;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-clear-room {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(180deg, #fff9e6 0%, #ffffff 100%);
+        }
+
+        .message {
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            margin-left: auto;
+            border-left: 4px solid #001f3f;
+        }
+
+        .message.other {
+            background: #fff9c4;
+            border-left: 4px solid #ffd700;
+        }
+
+        .message.bot {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border: 2px solid #001f3f;
+            max-width: 90%;
+            text-align: center;
+            margin: 15px auto;
+            font-weight: bold;
+            color: #001f3f;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            color: #001f3f;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .message-text {
+            color: #333;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #001f3f;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #001f3f;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+        
+        .input-area input:disabled {
+            background: #f0f0f0;
+            cursor: not-allowed;
+        }
+        
+        .input-area input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-send {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #001f3f;
+            border: 2px solid #001f3f;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+        
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .admin-panel h2 {
+            color: #001f3f;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .admin-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #001f3f;
+        }
+
+        .admin-section h3 {
+            color: #001f3f;
+            margin-bottom: 15px;
+        }
+
+        .admin-section input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #001f3f;
+            border-radius: 5px;
+        }
+
+        .admin-section button {
+            width: 100%;
+            padding: 12px;
+            background: #001f3f;
+            color: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn-back {
+            background: #6c757d;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .online-users {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .online-users h4 {
+            color: #001f3f;
+            margin-bottom: 5px;
+        }
+
+        .user-list {
+            color: #333;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .rooms-sidebar {
+                width: 200px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="login-screen" id="loginScreen">
+            <h1>⚽ Fenerbahçe</h1>
+            <h2>Qonaq Otağı</h2>
+            <input type="text" id="usernameInput" placeholder="Adınızı daxil edin" />
+            <button class="btn-login" onclick="loginUser()">Daxil Ol</button>
+            <button class="btn-admin" onclick="showAdminLogin()">Admin Girişi</button>
+        </div>
+
+        <!-- Admin Login -->
+        <div class="login-screen" id="adminLoginScreen" style="display: none;">
+            <h1>🔐 Admin Paneli</h1>
+            <input type="text" id="adminNickInput" placeholder="Admin Nik" />
+            <input type="password" id="adminPassInput" placeholder="Parol" />
+            <button class="btn-admin" onclick="adminLogin()">Daxil Ol</button>
+            <button class="btn-back" onclick="backToLogin()">Geri</button>
+            <button class="btn-logout" onclick="resetAdminCredentials()" style="margin-top: 10px; font-size: 12px; padding: 8px;">Admin Məlumatlarını Sıfırla</button>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <h2>⚙️ Admin Panel</h2>
+            
+            <div class="admin-section">
+                <h3>👤 Admin Məlumatlarını Dəyişdir</h3>
+                <input type="text" id="newAdminNick" placeholder="Yeni Admin Nik" />
+                <input type="password" id="newAdminPass" placeholder="Yeni Parol" />
+                <button onclick="changeAdminCredentials()">Dəyişdir</button>
+            </div>
+
+            <button class="btn-back" onclick="enterChatAsAdmin()">Çata Daxil Ol</button>
+            <button class="btn-logout" onclick="logoutAdmin()" style="width: 100%; margin-top: 10px;">Çıxış</button>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <h1>⚽ Fenerbahçe Qonaq Otağı</h1>
+                <div class="user-info">
+                    <span class="user-badge" id="userBadge"></span>
+                    <button class="btn-logout" onclick="logout()">Çıxış</button>
+                </div>
+            </div>
+
+            <div class="chat-body">
+                <div class="rooms-sidebar">
+                    <div class="rooms-header">OTAQLAR</div>
+                    <div class="rooms-list" id="roomsList"></div>
+                    <div class="create-room-section" id="createRoomSection" style="display: none;">
+                        <input type="text" id="newRoomName" placeholder="Yeni otaq adı" />
+                        <button class="btn-create-room" onclick="createRoom()">Otaq Yarat</button>
+                    </div>
+                </div>
+
+                <div class="messages-area">
+                    <div class="messages-header">
+                        <span id="currentRoomName">Otaq seçin</span>
+                        <button class="btn-clear-room" id="clearRoomBtn" onclick="clearRoom()" style="display: none;">
+                            Otağı Təmizlə
+                        </button>
+                    </div>
+                    <div class="messages-container" id="messagesContainer"></div>
+                    <div class="online-users" id="onlineUsers"></div>
+                    <div class="input-area">
+                        <input type="text" id="messageInput" placeholder="Mesajınızı yazın..." onkeypress="if(event.key==='Enter') sendMessage()" disabled />
+                        <button class="btn-send" onclick="sendMessage()" id="sendBtn" disabled>Göndər</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management with localStorage for multi-user support
+        let currentUser = null;
+        let isAdmin = false;
+        let currentRoom = null;
+        
+        // Initialize admin credentials
+        let adminCredentials = {
+            nick: 'Admin',
+            password: 'Admin_88888888'
+        };
+        
+        // Load rooms from localStorage or use default
+        function loadRooms() {
+            const savedRooms = localStorage.getItem('fenerbahce_rooms');
+            if (savedRooms) {
+                rooms = JSON.parse(savedRooms);
+            } else {
+                rooms = {
+                    'Ümumi Söhbət': { messages: [], users: [] },
+                    'Matç Müzakirəsi': { messages: [], users: [] },
+                    'Transfer Söhbəti': { messages: [], users: [] }
+                };
+                saveRooms();
+            }
+        }
+        
+        // Save rooms to localStorage
+        function saveRooms() {
+            localStorage.setItem('fenerbahce_rooms', JSON.stringify(rooms));
+        }
+        
+        // Load admin credentials
+        function loadAdminCredentials() {
+            const savedCreds = localStorage.getItem('fenerbahce_admin');
+            if (savedCreds) {
+                try {
+                    adminCredentials = JSON.parse(savedCreds);
+                } catch(e) {
+                    // If parsing fails, save default credentials
+                    saveAdminCredentials();
+                }
+            } else {
+                // Save default credentials if not exists
+                saveAdminCredentials();
+            }
+        }
+        
+        // Save admin credentials
+        function saveAdminCredentials() {
+            localStorage.setItem('fenerbahce_admin', JSON.stringify(adminCredentials));
+        }
+        
+        let rooms = {};
+
+        // Welcome Speech
+        function welcomeSpeech() {
+            try {
+                const utterance = new SpeechSynthesisUtterance('Fenerbahçelilerin çhatına xoş gəlmisiniz!');
+                utterance.lang = 'tr-TR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Cancel any ongoing speech first
+                speechSynthesis.cancel();
+                
+                // Small delay to ensure proper initialization
+                setTimeout(() => {
+                    speechSynthesis.speak(utterance);
+                }, 100);
+            } catch(e) {
+                console.log('Səs xətası:', e);
+            }
+        }
+
+        // Login Functions
+        function loginUser() {
+            const username = document.getElementById('usernameInput').value.trim();
+            if (!username) {
+                alert('Zəhmət olmasa adınızı daxil edin!');
+                return;
+            }
+            
+            // Load data first
+            loadAdminCredentials();
+            loadRooms();
+            
+            currentUser = username;
+            isAdmin = false;
+            
+            // Hide login, show chat
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('chatContainer').style.display = 'block';
+            document.getElementById('userBadge').textContent = username;
+            document.getElementById('usernameInput').value = '';
+            
+            // Initialize chat
+            initializeChat();
+            
+            // Welcome message and speech
+            setTimeout(() => {
+                welcomeSpeech();
+                botWelcomeUser(username);
+            }, 300);
+        }
+
+        function showAdminLogin() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminLoginScreen').style.display = 'block';
+        }
+
+        function backToLogin() {
+            document.getElementById('adminLoginScreen').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('adminNickInput').value = '';
+            document.getElementById('adminPassInput').value = '';
+        }
+
+        function resetAdminCredentials() {
+            if (confirm('Admin məlumatlarını ilkin vəziyyətə qaytarmaq istəyirsiniz?\n\nNik: Admin\nParol: Admin_88888888')) {
+                adminCredentials = {
+                    nick: 'Admin',
+                    password: 'Admin_88888888'
+                };
+                saveAdminCredentials();
+                alert('Admin məlumatları sıfırlandı!\n\nNik: Admin\nParol: Admin_88888888');
+            }
+        }
+
+        function adminLogin() {
+            loadAdminCredentials();
+            const nick = document.getElementById('adminNickInput').value.trim();
+            const pass = document.getElementById('adminPassInput').value.trim();
+            
+            console.log('Trying to login with:', nick, pass);
+            console.log('Stored credentials:', adminCredentials.nick, adminCredentials.password);
+            
+            if (nick === adminCredentials.nick && pass === adminCredentials.password) {
+                isAdmin = true;
+                loadRooms();
+                document.getElementById('adminLoginScreen').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminNickInput').value = '';
+                document.getElementById('adminPassInput').value = '';
+            } else {
+                alert('Yanlış admin məlumatları!\n\nCari admin:\nNik: ' + adminCredentials.nick + '\nParol: ' + adminCredentials.password);
+            }
+        }
+
+        function changeAdminCredentials() {
+            const newNick = document.getElementById('newAdminNick').value.trim();
+            const newPass = document.getElementById('newAdminPass').value.trim();
+            
+            if (!newNick && !newPass) {
+                alert('Zəhmət olmasa ən azı bir məlumat daxil edin!');
+                return;
+            }
+            
+            if (newNick) adminCredentials.nick = newNick;
+            if (newPass) adminCredentials.password = newPass;
+            
+            saveAdminCredentials();
+            
+            alert('Admin məlumatları uğurla dəyişdirildi!\n\nYeni məlumatlar:\nNik: ' + adminCredentials.nick + '\nParol: ' + adminCredentials.password);
+            document.getElementById('newAdminNick').value = '';
+            document.getElementById('newAdminPass').value = '';
+        }
+
+        function enterChatAsAdmin() {
+            currentUser = adminCredentials.nick;
+            loadRooms();
+            
+            // Hide admin panel, show chat
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('chatContainer').style.display = 'block';
+            document.getElementById('userBadge').textContent = adminCredentials.nick + ' (Admin)';
+            
+            // Initialize chat
+            initializeChat();
+            
+            // Welcome message and speech
+            setTimeout(() => {
+                welcomeSpeech();
+            }, 300);
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            currentUser = null;
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+        }
+
+        function logout() {
+            if (currentRoom && currentUser) {
+                const room = rooms[currentRoom];
+                room.users = room.users.filter(u => u !== currentUser);
+            }
+            
+            isAdmin = false;
+            currentUser = null;
+            currentRoom = null;
+            document.getElementById('chatContainer').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('usernameInput').value = '';
+        }
+
+        // Chat Functions
+        function initializeChat() {
+            if (isAdmin) {
+                document.getElementById('createRoomSection').style.display = 'block';
+                document.getElementById('clearRoomBtn').style.display = 'block';
+            }
+            renderRooms();
+        }
+
+        function renderRooms() {
+            const roomsList = document.getElementById('roomsList');
+            roomsList.innerHTML = '';
+            
+            for (let roomName in rooms) {
+                const roomDiv = document.createElement('div');
+                roomDiv.className = 'room-item' + (currentRoom === roomName ? ' active' : '');
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = roomName;
+                nameSpan.onclick = () => selectRoom(roomName);
+                roomDiv.appendChild(nameSpan);
+                
+                if (isAdmin) {
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn-delete-room';
+                    deleteBtn.textContent = 'Sil';
+                    deleteBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        deleteRoom(roomName);
+                    };
+                    roomDiv.appendChild(deleteBtn);
+                }
+                
+                roomsList.appendChild(roomDiv);
+            }
+        }
+
+        function createRoom() {
+            if (!isAdmin) return;
+            
+            const roomName = document.getElementById('newRoomName').value.trim();
+            if (!roomName) {
+                alert('Otaq adını daxil edin!');
+                return;
+            }
+            
+            if (rooms[roomName]) {
+                alert('Bu adda otaq artıq mövcuddur!');
+                return;
+            }
+            
+            rooms[roomName] = { messages: [], users: [] };
+            saveRooms();
+            document.getElementById('newRoomName').value = '';
+            renderRooms();
+            alert('Otaq uğurla yaradıldı!');
+        }
+
+        function deleteRoom(roomName) {
+            if (!isAdmin) return;
+            
+            if (confirm(`"${roomName}" otağını silmək istədiyinizdən əminsiniz?`)) {
+                delete rooms[roomName];
+                saveRooms();
+                if (currentRoom === roomName) {
+                    currentRoom = null;
+                    document.getElementById('messagesContainer').innerHTML = '';
+                    document.getElementById('currentRoomName').textContent = 'Otaq seçin';
+                }
+                renderRooms();
+            }
+        }
+
+        function selectRoom(roomName) {
+            if (currentRoom && currentUser) {
+                const oldRoom = rooms[currentRoom];
+                if (!oldRoom.users.includes(currentUser)) {
+                    oldRoom.users.push(currentUser);
+                }
+            }
+            
+            currentRoom = roomName;
+            const room = rooms[roomName];
+            
+            if (!room.users.includes(currentUser)) {
+                room.users.push(currentUser);
+                botWelcomeToRoom(currentUser, roomName);
+            }
+            
+            document.getElementById('currentRoomName').textContent = roomName;
+            
+            // Enable message input
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            messageInput.disabled = false;
+            sendBtn.disabled = false;
+            messageInput.focus();
+            
+            renderMessages();
+            renderRooms();
+            updateOnlineUsers();
+            
+            // Auto refresh messages every 2 seconds to see other users' messages
+            if (window.messageInterval) {
+                clearInterval(window.messageInterval);
+            }
+            window.messageInterval = setInterval(() => {
+                if (currentRoom) {
+                    renderMessages();
+                    updateOnlineUsers();
+                }
+            }, 2000);
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '';
+            
+            if (!currentRoom) return;
+            
+            const room = rooms[currentRoom];
+            room.messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                
+                // Determine message type
+                let msgType = msg.type;
+                if (msgType === 'user' && msg.sender !== currentUser) {
+                    msgType = 'other';
+                }
+                
+                messageDiv.className = 'message ' + msgType;
+                
+                if (msg.type !== 'bot') {
+                    const senderDiv = document.createElement('div');
+                    senderDiv.className = 'message-sender';
+                    senderDiv.textContent = msg.sender;
+                    messageDiv.appendChild(senderDiv);
+                }
+                
+                const textDiv = document.createElement('div');
+                textDiv.className = 'message-text';
+                textDiv.textContent = msg.text;
+                messageDiv.appendChild(textDiv);
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = msg.time;
+                messageDiv.appendChild(timeDiv);
+                
+                container.appendChild(messageDiv);
+            });
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            if (!currentRoom) {
+                alert('Zəhmət olmasa otaq seçin!');
+                return;
+            }
+            
+            if (!currentUser) {
+                alert('Giriş xətası! Zəhmət olmasa yenidən daxil olun.');
+                return;
+            }
+            
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const message = {
+                sender: currentUser,
+                text: text,
+                time: new Date().toLocaleTimeString('az-AZ'),
+                type: 'user'
+            };
+            
+            rooms[currentRoom].messages.push(message);
+            saveRooms();
+            input.value = '';
+            input.focus();
+            renderMessages();
+            
+            // Bot response - more frequent and varied
+            if (Math.random() > 0.5) {
+                setTimeout(() => botRandomResponse(), 1500 + Math.random() * 2000);
+            }
+            
+            // Bot conversation responses
+            if (text.toLowerCase().includes('salam') || text.toLowerCase().includes('necəsən')) {
+                setTimeout(() => botConversationResponse(), 1000);
+            }
+        }
+
+        function clearRoom() {
+            if (!isAdmin || !currentRoom) return;
+            
+            if (confirm('Otaqdakı bütün mesajları silmək istədiyinizdən əminsiniz?')) {
+                rooms[currentRoom].messages = [];
+                saveRooms();
+                renderMessages();
+            }
+        }
+
+        function updateOnlineUsers() {
+            if (!currentRoom) return;
+            
+            const room = rooms[currentRoom];
+            const onlineDiv = document.getElementById('onlineUsers');
+            onlineDiv.innerHTML = `
+                <h4>🟢 Online İstifadəçilər (${room.users.length})</h4>
+                <div class="user-list">${room.users.join(', ')}</div>
+            `;
+        }
+
+        // Bot Functions
+        function botWelcomeUser(username) {
+            const welcomeMessages = [
+                `🎉 ${username}, Fenerbahçe ailəsinə xoş gəlmisiniz! 💛💙`,
+                `⚽ Salam ${username}! Buraya gəldiyiniz üçün çox xoşbəxtik!`,
+                `🎊 ${username}, xoş gəldiniz! Dostlarınızı da dəvət edin!`
+            ];
+            
+            setTimeout(() => {
+                const welcomeText = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+                alert(welcomeText);
+                
+                // Also speak the welcome
+                try {
+                    const utterance = new SpeechSynthesisUtterance(`${username}, xoş gəldiniz!`);
+                    utterance.lang = 'tr-TR';
+                    utterance.rate = 0.9;
+                    speechSynthesis.speak(utterance);
+                } catch(e) {
+                    console.log('Səs xətası:', e);
+                }
+            }, 500);
+        }
+
+        function botWelcomeToRoom(username, roomName) {
+            const message = {
+                sender: 'Bot',
+                text: `${username} "${roomName}" otağına daxil oldu! Xoş gəlmisiniz! 🎊`,
+                time: new Date().toLocaleTimeString('az-AZ'),
+                type: 'bot'
+            };
+            
+            rooms[roomName].messages.push(message);
+            saveRooms();
+            renderMessages();
+        }
+
+        function botRandomResponse() {
+            const responses = [
+                'Fenerbahçe şampiyonluğa çox yaxındır! 💪',
+                'Bu söhbəti dostlarınızla paylaşın! 📢',
+                'Fenerbahçe sevgisi sonsuz! 💛💙',
+                'Matçdan sonra burada görüşək! ⚽',
+                'Gözəl söhbət! Davam edin! 👏',
+                'Fenerbahçe 1907-dən bəri qəhrəmandır! 🏆',
+                'Buraya daha çox dostunuzu dəvət edin! 🎉',
+                'Hər zaman Fenerbahçe! 💛💙⚽',
+                'Birlikdə daha güclüyük! FB ailəsi 🤝',
+                'Maraqlı söhbət, təşəkkürlər! 😊'
+            ];
+            
+            if (!currentRoom) return;
+            
+            const message = {
+                sender: 'Bot',
+                text: responses[Math.floor(Math.random() * responses.length)],
+                time: new Date().toLocaleTimeString('az-AZ'),
+                type: 'bot'
+            };
+            
+            rooms[currentRoom].messages.push(message);
+            saveRooms();
+            renderMessages();
+        }
+
+        function botConversationResponse() {
+            const conversationResponses = [
+                'Salam! Necəsən? Fenerbahçə haqqında danışaq! 😊',
+                'Əla, sən necəsən? Yeni transfer xəbərləri varmı? ⚽',
+                'Salam! Buraya xoş gəldin! Dostlarını da gətir! 🎊',
+                'Hey! Gözəl görüşdük, ən son matçı izlədin? 📺',
+                'Salam dostum! Fenerbahçe bugün də ən yaxşısıdır! 💛💙'
+            ];
+            
+            if (!currentRoom) return;
+            
+            const message = {
+                sender: 'Bot',
+                text: conversationResponses[Math.floor(Math.random() * conversationResponses.length)],
+                time: new Date().toLocaleTimeString('az-AZ'),
+                type: 'bot'
+            };
+            
+            rooms[currentRoom].messages.push(message);
+            saveRooms();
+            renderMessages();
+        }
+
+        // Auto bot messages every 30-60 seconds
+        setInterval(() => {
+            if (currentRoom && rooms[currentRoom].users.length > 0) {
+                const encourageMessages = [
+                    'Unutmayın! Dostlarınızı da bu çhata dəvət edin! Birlikdə daha əyləncəli! 🎉',
+                    'Fenerbahçe ailəsi böyüyür! Tanışlarınızı da buraya gətirin! 💛💙',
+                    'Bu çhatı sevdiyiniz insanlarla paylaşın! 📱',
+                    'Daha çox Fenerbahçeli, daha çox əyləncə! Dəvət edin! 🎊'
+                ];
+                
+                const message = {
+                    sender: 'Bot',
+                    text: encourageMessages[Math.floor(Math.random() * encourageMessages.length)],
+                    time: new Date().toLocaleTimeString('az-AZ'),
+                    type: 'bot'
+                };
+                
+                rooms[currentRoom].messages.push(message);
+                saveRooms();
+                renderMessages();
+            }
+        }, 45000); // Every 45 seconds
+
+        // Initialize
+        window.onload = function() {
+            loadRooms();
+            loadAdminCredentials();
+            
+            // Add some initial messages to rooms if empty
+            if (!rooms['Ümumi Söhbət'].messages.length) {
+                rooms['Ümumi Söhbət'].messages.push({
+                    sender: 'Bot',
+                    text: 'Fenerbahçe çhatına xoş gəlmisiniz! Bu otaqda hər şeyi müzakirə edə bilərsiniz! 💛💙',
+                    time: new Date().toLocaleTimeString('az-AZ'),
+                    type: 'bot'
+                });
+                saveRooms();
+            }
+        };
+    </script>
+</body>
+</html>
